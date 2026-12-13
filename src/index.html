@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>OjanRelease</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <h1>OjanRelease</h1>
+    <input id="q" type="search" placeholder="Cari aplikasi, versi, build, ID, nama file  (⌘F)" aria-label="Cari file rilis" autocomplete="off" spellcheck="false">
+    <select id="fApp" aria-label="Filter aplikasi"><option value="">Semua aplikasi</option></select>
+    <select id="fFmt" aria-label="Filter format">
+      <option value="">Semua format</option>
+      <option value="apk">APK</option>
+      <option value="aab">AAB</option>
+      <option value="ipa">IPA</option>
+    </select>
+    <button id="btnScan" type="button">Pindai ulang</button>
+    <button id="btnSources" type="button" class="secondary">Lokasi &amp; tool</button>
+  </header>
+
+  <div id="progress" class="progress" hidden>
+    <progress id="pbar" max="1" value="0"></progress>
+    <span id="ptext" class="muted"></span>
+  </div>
+  <div id="banners"></div>
+
+  <main>
+    <section class="list" aria-label="Daftar file rilis">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Aplikasi</th>
+            <th scope="col">Versi</th>
+            <th scope="col">Build</th>
+            <th scope="col">Format</th>
+            <th scope="col" class="num">Ukuran</th>
+            <th scope="col" title="Tanggal modifikasi file di Mac, bukan tanggal rilis">Diubah (tanggal file) ↓</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="empty" hidden></div>
+    </section>
+    <aside id="detail" class="detail" aria-label="Detail file"></aside>
+  </main>
+  <footer id="status" class="status muted"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <h2 id="dlgTitle">Lokasi file rilis</h2>
+    <p id="dlgIntro" class="muted">Pilih folder yang berisi APK, AAB, atau IPA. OjanRelease hanya membaca lokasi yang Anda pilih dan tidak pernah mengubah file.</p>
+    <div id="suggested" class="suggested"></div>
+    <ul id="sources" class="sources"></ul>
+    <div class="row">
+      <button id="btnAddFolder" type="button" class="secondary">Tambah folder…</button>
+      <button id="btnAddFiles" type="button" class="secondary">Impor file…</button>
+    </div>
+
+    <h3>Tool metadata (opsional)</h3>
+    <p class="muted">Tanpa tool ini, versi dan build APK/AAB diambil dari nama file. OjanRelease tidak mengunduh atau memasang tool.</p>
+    <div id="tools"></div>
+
+    <div class="row end">
+      <button id="btnClose" type="button" class="secondary">Tutup</button>
+      <button id="btnStart" type="button">Mulai pindai</button>
+    </div>
+  </dialog>
+
+  <script src="main.js"></script>
+</body>
+</html>
